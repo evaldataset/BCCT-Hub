@@ -165,11 +165,6 @@ latent/
 │   │   └── scorecard.py      #   Scorecard generator (LaTeX/MD/JSON)
 │   └── utils/
 │       └── config.py         #   Configuration system
-├── paper/
-│   ├── main.tex              # Full paper (LaTeX)
-│   ├── sections/             # 9 sections (Markdown source)
-│   ├── figures/              # 7 publication-quality figures
-│   └── references.bib        # 120+ citations
 ├── scripts/
 │   ├── extract_features.py   # 20-model feature extraction
 │   ├── compute_alignment_atlas.py  # Pairwise metric computation
