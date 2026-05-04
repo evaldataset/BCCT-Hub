@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Venv
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# LaTeX build artifacts
+paper/main.aux
+paper/main.log
+paper/main.out
+paper/main.fls
+paper/main.fdb_latexmk
+paper/main.bbl
+paper/main.blg
+paper/main.toc
+paper/*.synctex.gz
+paper/main.texbak
+paper/references.bib.backup
+
+# Stale / archived experiment outputs
+data/experiments/_archive/
+data/experiments/*_backup.json
+data/experiments/*_v1*.json
+data/experiments/*_v2*.json
+
+# Internal review docs (do NOT include in submission artifact)
+AUDIT.md
+PLAN.md
+REVISION.md
+CHECK.md
+REVIEW.md
+REVIEW2.md
+SUBMISSION_GUIDE.md
+findings.md
+research-log.md
+research-state.yaml
+
+# OMC / tooling
+.omc/
+.claude/
+
+# Korean draft
+paper/korean.tex
+paper/korean.pdf
+paper/main_tmlr_full.tex
+scripts/translate_main_to_korean.py

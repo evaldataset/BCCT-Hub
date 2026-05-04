@@ -1,0 +1,247 @@
+\subsection{The Information Bottleneck Principle}
+\label{sec:foundations:ib}
+
+The Information Bottleneck (IB) method, introduced by 
+\citet{tishby1999information}, provides the primary theoretical substrate for 
+understanding how deep networks compress input data into useful 
+representations. The IB objective seeks to find a representation $Z$ that is 
+maximally informative about a target variable $Y$ while being minimally 
+informative about the input $X$. Formally, this is expressed as the 
+minimization of the Lagrangian:
+\begin{equation}
+    \mathcal{L}_{\text{IB}}[p(z|x)] = I(X; Z) - \beta I(Z; Y)
+\end{equation}
+where $\beta$ is a Lagrange multiplier controlling the trade-off between 
+compression (the rate term $I(X; Z)$) and predictive power (the relevance term 
+$I(Z; Y)$). In the BCCT framework, the \repbitrate\ (Representation Bitrate) is 
+defined as the normalized rate term $I(X; Z)/d$. This connection is not merely 
+formal; it implies that the placement and capacity of the bottleneck determine 
+which features of $X$ survive to form the latent geometry. When $\beta$ is 
+small, the model is forced into a high-compression regime, retaining only the 
+most salient features for the task $Y$. As $\beta \to \infty$, the model 
+preserves more information about $X$, potentially including task-irrelevant 
+noise that can hinder cross-model alignment.
+
+The application of IB to deep learning has been a subject of intense debate. 
+\citet{shwartzziv2017opening} argued that deep networks undergo a distinct 
+compression phase during training, where $I(X; Z)$ decreases while $I(Z; Y)$ 
+remains high. They suggested that this compression is the mechanism behind 
+generalization, as the network discards irrelevant details of the input. This 
+view was challenged by \citet{saxe2018information}, who showed that compression 
+is not a universal feature of SGD and depends heavily on the activation 
+function. For instance, ReLU networks do not necessarily exhibit a compression 
+phase in the same way that networks with saturating nonlinearities do. The BCCT 
+framework resolves this by making compression an explicit design variable 
+rather than an emergent property. By measuring \repbitrate\ across different 
+architectures and objectives, we can characterize the ``operating point'' of a 
+model on the IB curve, regardless of its training dynamics.
+
+Practical implementations of the IB principle, such as the Variational 
+Information Bottleneck (VIB) \citep{alemi2017deep}, use the evidence lower 
+bound (ELBO) to regularize the latent space. VIB replaces the intractable 
+mutual information terms with variational approximations, allowing for 
+end-to-end training of stochastic encoders. This approach has been widely 
+adopted in the latent design community, where the $\beta$ parameter is used to 
+control the trade-off between reconstruction quality and latent structure. More 
+recently, the Geometric Information Bottleneck (GeoIB) \citep{geoib2026} has 
+extended these ideas to the manifold setting, showing that the IB objective can 
+be decomposed into terms representing distribution-level discrepancy 
+(Fisher-Rao) and geometry-level alignment (Jacobian-Frobenius). This 
+decomposition is central to BCCT's thesis: the bitrate controls the granularity 
+of the representation, which in turn determines the limits of cross-model 
+alignment. The IB framework provides the theoretical substrate for BCCT's 
+central thesis: bitrate controls convergence.
+
+\subsection{Rate-Distortion Theory and Representation Quality}
+\label{sec:foundations:rd}
+
+While the IB principle focuses on the trade-off between compression and 
+prediction, Rate-Distortion (R-D) theory provides the tools to quantify the 
+relationship between compression and reconstruction fidelity. Shannon's 
+rate-distortion function $R(D)$ defines the minimum bitrate $R$ required to 
+achieve a maximum expected distortion $D$ for a given source 
+\citep{pereg2026representation}. In the context of latent space design, every 
+encoder-decoder pair traces an empirical $R(D)$ curve. The shape of this curve 
+is determined by the complexity of the data manifold and the inductive biases 
+of the architecture. A representation that lies on the $R(D)$ frontier is 
+considered optimal in the sense that it achieves the best possible 
+reconstruction for a given information budget.
+
+The BCCT framework posits that the quality of a representation is not an 
+absolute quantity but a function of its operating point on this curve. Systems 
+like Unified Latents (UL) \citep{ul2026} operationalize this by providing an 
+explicit knob, $\lambda(0)$, that controls the information density of the 
+latent space. As $\lambda(0)$ varies, the model moves along the $R(D)$ 
+frontier, trading off reconstruction PSNR for semantic compression. This 
+perspective is reinforced by Minimum Description Length (MDL) and Singular 
+Learning Theory (SLT) \citep{mdl_slt2025}, which suggest that the complexity of 
+a representation (its ``rate'') is tied to the geometry of the loss landscape. 
+Specifically, the Local Learning Coefficient (LLC) provides a training-time 
+proxy for the effective dimensionality of the representation, linking 
+optimization to information theory. This suggests that models with lower LLC 
+are more compressed and potentially more generalizable.
+
+In practice, we use several proxies for the theoretical rate $R$. The effective 
+rank of the latent covariance matrix \citep{roy2007effective}, defined as the 
+exponential of the entropy of the singular value distribution, provides a 
+measure of how many dimensions are actively used to store information. For 
+probabilistic models, the ELBO-based bits-per-dimension (bpd) offers a direct 
+estimate of the code length. Finally, quantization sweeps (Protocol 1) allow us 
+to measure how much information can be discarded before downstream performance 
+or transportability collapses. This leads to the definition of \botmis\ 
+(Bottleneck Mismatch), which quantifies the information gap between two models. 
+Our framework predicts that linear transport fails when \botmis\ exceeds a 
+critical threshold, as the higher-bitrate representation contains information 
+that cannot be mapped to the lower-bitrate one. Rate-distortion theory predicts 
+that representations at the same $R(D)$ operating point should share similar 
+geometric structure---a prediction that BCCT's Phase Diagram operationalizes.
+
+\subsection{Representation Similarity: A Metric Landscape}
+\label{sec:foundations:similarity}
+
+Measuring the similarity between two independently trained representations is 
+the core technical challenge of convergence research. Early methods relied on 
+Canonical Correlation Analysis (CCA) and its variants, such as SVCCA 
+\citep{raghu2017svcca} and PWCCA \citep{morcos2018pwcca}. SVCCA uses Singular 
+Value Decomposition to prune low-variance directions before performing CCA, 
+while PWCCA uses a projection-weighted approach to prioritize directions that 
+are more important for the representation. However, these metrics are often 
+sensitive to the specific choice of neurons and can be difficult to interpret 
+when the latent dimensions differ significantly. They also assume a linear 
+relationship between representations, which may not hold for models with 
+different inductive biases.
+
+Centered Kernel Alignment (CKA) \citep{kornblith2019similarity} emerged as a 
+more robust alternative, measuring the similarity between the Gram matrices of 
+two representations. CKA is based on the Hilbert-Schmidt Independence Criterion 
+(HSIC) and is invariant to orthogonal transformations and isotropic scaling, 
+making it a standard tool for comparing models with different architectures. 
+Parallel to this, Representational Similarity Analysis (RSA) 
+\citep{kriegeskorte2008rsa}, originally developed in neuroscience, compares 
+representations by looking at the second-order structure of pairwise distances 
+between stimuli. This approach is particularly powerful for cross-system 
+comparison, as it does not require any explicit mapping between the underlying 
+units. Procrustes analysis \citep{williams2021generalized} provides a geometric 
+perspective, measuring the residual error after the best orthogonal 
+transformation is applied to align two point clouds. This is closely related to 
+the problem of orthogonal transport in the BCCT framework.
+
+Despite their popularity, these metrics face significant pitfalls. 
+\citet{groger2026aristotelian} demonstrated that standard similarity scores are 
+systematically confounded by network scale: as models grow larger, their 
+representations appear more similar even if they are functionally unrelated. 
+This ``scale confounding'' is a result of the high-dimensional geometry of deep 
+networks, where random projections can exhibit high CKA scores. This 
+necessitates the use of null-calibrated metrics, where the raw score is 
+compared against a distribution of scores obtained from permuted data. 
+Furthermore, \citet{klabunde2023similarity} have highlighted the sensitivity of 
+these metrics to data centering and sample size, suggesting that many reported 
+convergence results may be artifacts of the evaluation protocol.
+
+BCCT addresses these limitations by pairing local and global measures. We use 
+\slocal\ (null-calibrated mutual $k$-NN overlap) to capture Aristotelian 
+convergence (shared local neighborhoods) and \sglobal\ (CKA) to capture 
+Platonic convergence (shared global geometry). The ratio between these, 
+\alignloc, serves as a diagnostic for the type of alignment present. High 
+\alignloc\ indicates that while local neighborhoods are preserved, the global 
+coordinate system has diverged, a common occurrence in cross-architecture 
+transport. This distinction is crucial for predicting the success of model 
+stitching, as linear maps often require global alignment, while non-linear maps 
+can exploit local structure. No single metric captures representational 
+similarity; BCCT's vocabulary addresses this by pairing local (\slocal) and 
+global (\sglobal) measures with explicit null calibration.
+The "Anna Karenina effect" in model stitching, as observed by 
+\citet{bansal2021stitching}, suggests that all high-performing models are alike 
+in their representations, while each low-performing model is divergent in its 
+own way. This observation is a cornerstone of the BCCT framework, as it implies 
+that convergence is a property of models that have successfully captured the 
+underlying structure of the data. In our framework, this effect is quantified 
+by \translin, where high-performing models exhibit high linearity in their 
+transport maps. This suggests that as models improve, their latent spaces 
+become more interchangeable, enabling the zero-shot stitching and merging that 
+BCCT aims to facilitate.
+
+Furthermore, the concept of Relative Representations 
+\citep{moschella2023relative} provides a practical implementation of RSA-like 
+alignment. By representing each data point by its distances to a set of anchor 
+points, models can communicate without any explicit coordinate transformation. 
+This approach is particularly robust to the architectural differences that 
+often confound global metrics like CKA. In the BCCT vocabulary, this 
+corresponds to a high \slocal\ score, as the relative structure of 
+neighborhoods is preserved even if the global geometry is rotated or scaled. 
+This relative perspective is essential for cross-modal transport, where the 
+underlying feature spaces are fundamentally different.
+
+However, the metric landscape remains fraught with "metric fragility" 
+\citep{soni2024metric}. Small changes in the evaluation protocol, such as the 
+choice of stimuli or the method of normalization, can lead to vastly different 
+conclusions about representational alignment. BCCT mitigates this by advocating 
+for the use of multiple, complementary metrics and explicit null calibration. 
+By reporting the full BCCT Scorecard, researchers can provide a more holistic 
+and reproducible account of representational similarity, moving beyond the 
+limitations of any single score.
+
+
+\subsection{Neural Collapse, Scaling Laws, and Emergent Structure}
+\label{sec:foundations:scaling}
+
+The final pillar of the BCCT framework is the observation that representational 
+structure follows lawful patterns as a function of training time and model 
+scale. Neural Collapse \citep{papyan2020neural} describes a phenomenon in the 
+terminal phase of training where the within-class variation of representations 
+collapses to zero, and the class means converge to an equiangular tight frame 
+(ETF). This represents an extreme low-bitrate regime where the representation 
+retains only the information necessary for classification. BCCT views Neural 
+Collapse as a special case of the Collapsed regime, where the \repbitrate\ is 
+minimized to the point of structural rigidity. This collapse is often 
+accompanied by a sharp increase in \translin, as the representation becomes 
+highly structured and easily mapable.
+
+Scaling laws \citep{kaplan2020scaling, hoffmann2022chinchilla} further suggest 
+that the quality and structure of representations scale predictably with 
+compute, data, and parameters. \citet{cherti2023reproducible} have shown that 
+these laws extend to the alignment between vision and language models, with 
+similarity scores increasing monotonically with scale. This suggests that as 
+models grow, they converge toward a shared ``Platonic'' representation of the 
+data manifold \citep{prh2024}. BCCT's Hypothesis P2 formalizes this by 
+predicting that representational alignment $\propto \log(\text{params})$ at a 
+fixed objective. This scaling behavior implies that convergence is an emergent 
+property of high-capacity models trained on diverse data, where the model is 
+forced to learn the underlying statistical structure of the world.
+
+The emergence of these structures is often non-linear. \citet{billa2026anatomy} 
+tracked over 120 emergence events and found that representation collapse often 
+precedes the appearance of new capabilities. This suggests that convergence is 
+not a gradual process but a series of phase transitions in the latent geometry. 
+Similarly, the study of ``grokking'' \citep{grokking_complexity2025} reveals 
+that models can undergo sudden shifts in representational complexity long after 
+training loss has plateaued. These shifts often correspond to a sudden increase 
+in \translin, as the representation becomes structured enough to support linear 
+transport. Neural collapse and scaling laws suggest that representational 
+structure is not arbitrary but follows lawful patterns that BCCT's regime 
+classification aims to capture. This lawful behavior provides the basis for 
+predicting the properties of future, even larger models, and for designing 
+latent spaces that are inherently more transportable.
+The Chinchilla scaling laws \citep{hoffmann2022chinchilla} have redefined our 
+understanding of model efficiency, showing that many large models are 
+significantly undertrained relative to their parameter count. This has direct 
+implications for representation quality: a model that has not seen enough data 
+may have a high \repbitrate\ but low semantic structure, leading to poor 
+alignment and transportability. BCCT's Phase Diagram captures this by 
+distinguishing between the Collapsed and Divergent regimes, where the former is 
+limited by capacity and the latter by insufficient or incompatible training. As 
+models move toward the Chinchilla-optimal frontier, we expect them to enter the 
+Convergent regime more consistently.
+
+The phenomenon of "grokking" \citep{grokking_complexity2025} further 
+illustrates the non-linear nature of representational emergence. Grokking 
+occurs when a model suddenly shifts from memorization to generalization, often 
+long after the training loss has reached a near-zero value. This shift is 
+accompanied by a dramatic simplification of the latent geometry, as the model 
+discovers a more efficient, compressed representation of the task. In the BCCT 
+framework, this corresponds to a phase transition in the Phase Diagram, where 
+the model moves from a high-bitrate, low-alignment state to a lower-bitrate, 
+high-alignment state. This suggests that the "Platonic" representation is not 
+just a statistical average but a structural attractor in the space of learned 
+functions.
+

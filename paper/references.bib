@@ -1,0 +1,2081 @@
+% Bitrate-Constrained Convergence & Transport (BCCT) - References
+% Updated: 2026-03-03
+% Total entries: 43 + Phase 1 additions (see below)
+
+% Video models for cross-domain validation
+@article{tong2022videomae,
+  title={VideoMAE: Masked Autoencoders are Data-Efficient Learners for Self-Supervised Video Pre-Training},
+  author={Tong, Zhan and Song, Yibing and Wang, Jue and Wang, Limin},
+  journal={Advances in Neural Information Processing Systems},
+  year={2022}
+}
+
+@inproceedings{bertasius2021timesformer,
+  title={Is Space-Time Attention All You Need for Video Understanding?},
+  author={Bertasius, Gedas and Wang, Heng and Torresani, Lorenzo},
+  booktitle={International Conference on Machine Learning},
+  year={2021}
+}
+
+@inproceedings{arnab2021vivit,
+  title={ViViT: A Video Vision Transformer},
+  author={Arnab, Anurag and Dehghani, Mostafa and Heigold, Georg and Sun, Chen and Lu{\v{c}}i{\'c}, Mario and Schmid, Cordelia},
+  booktitle={International Conference on Computer Vision},
+  year={2021}
+}
+
+@inproceedings{ni2022xclip,
+  title={Expanding Language-Image Pretrained Models for General Video Recognition},
+  author={Ni, Bolin and Peng, Houwen and Chen, Minghao and Zhang, Songyang and Meng, Gaofeng and Fu, Jianlong and Xiang, Shiming and Ling, Haibin},
+  booktitle={European Conference on Computer Vision},
+  year={2022}
+}
+
+@inproceedings{hara2018r3d,
+  title={Can Spatiotemporal 3D CNNs Retrace the History of 2D CNNs and ImageNet?},
+  author={Hara, Kensho and Kataoka, Hirokatsu and Satoh, Yutaka},
+  booktitle={Conference on Computer Vision and Pattern Recognition},
+  year={2018}
+}
+
+@inproceedings{li2022mvitv2,
+  title={MViTv2: Improved Multiscale Vision Transformers for Classification and Detection},
+  author={Li, Yanghao and Wu, Chao-Yuan and Fan, Haoqi and Mangalam, Karttikeya and Xiong, Bo and Malik, Jitendra and Feichtenhofer, Christoph},
+  booktitle={Conference on Computer Vision and Pattern Recognition},
+  year={2022}
+}
+
+% Audio models for cross-domain validation
+@inproceedings{baevski2020wav2vec2,
+  title={wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations},
+  author={Baevski, Alexei and Zhou, Yuhao and Mohamed, Abdelrahman and Auli, Michael},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={33},
+  pages={12449--12460},
+  year={2020}
+}
+
+@article{hsu2021hubert,
+  title={HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units},
+  author={Hsu, Wei-Ning and Bolte, Benjamin and Tsai, Yao-Hung Hubert and Lakhotia, Kushal and Salakhutdinov, Ruslan and Mohamed, Abdelrahman},
+  journal={IEEE/ACM Transactions on Audio, Speech, and Language Processing},
+  volume={29},
+  pages={3451--3460},
+  year={2021}
+}
+
+@inproceedings{radford2023whisper,
+  title={Robust Speech Recognition via Large-Scale Weak Supervision},
+  author={Radford, Alec and Kim, Jong Wook and Xu, Tao and Brockman, Greg and McLeavey, Christine and Sutskever, Ilya},
+  booktitle={International Conference on Machine Learning},
+  pages={28492--28518},
+  year={2023}
+}
+
+@inproceedings{conneau2018you,
+  title={What you can cram into a single {\$}{\&}!{\#}* vector: Probing sentence embeddings for linguistic properties},
+  author={Conneau, Alexis and Kruszewski, German and Lample, Guillaume and Barrault, Lo{\"i}c and Baroni, Marco},
+  booktitle={Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={2126--2136},
+  year={2018},
+  doi={10.18653/v1/P18-1198},
+  url={https://aclanthology.org/P18-1198/}
+}
+
+@article{tenney2019bert,
+  title={{BERT} rediscovers the classical {NLP} pipeline},
+  author={Tenney, Ian and Das, Dipanjan and Pavlick, Ellie},
+  journal={arXiv preprint arXiv:1905.05950},
+  year={2019}
+}
+% ============================================================================
+% CORE PAPERS - Representation Convergence
+% ============================================================================
+
+@misc{prh2024,
+  title={The Platonic Representation Hypothesis},
+  author={Minyoung Huh and Brian Cheung and Tongzhou Wang and Phillip Isola},
+  year={2024},
+  eprint={2405.07987},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2405.07987},
+}
+
+@misc{ul2026,
+  title={Unified Latents (UL): How to Train Your Latents},
+  author={Jonathan Heek and Emiel Hoogeboom and Thomas Mensink and Tim Salimans},
+  year={2026},
+  eprint={2602.17270},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2602.17270},
+}
+
+@inproceedings{crh2025,
+  title={Formation of Representations in Neural Networks},
+  author={Liu Ziyin and Isaac Chuang and Tomer Galanti and Tomaso Poggio},
+  booktitle={ICLR},
+  year={2025},
+  eprint={2410.03006},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2410.03006},
+}
+
+@misc{groger2026aristotelian,
+  title={Revisiting the Platonic Representation Hypothesis: An Aristotelian View},
+  author={Fabian Gr{\"o}ger and Shuo Wen and Maria Brbi{\'c}},
+  year={2026},
+  eprint={2602.14486},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2602.14486},
+}
+
+@misc{bansal2021stitching,
+  title={Revisiting Model Stitching to Compare Neural Representations},
+  author={Yamini Bansal and Preetum Nakkiran and Boaz Barak},
+  year={2021},
+  eprint={2106.07682},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2106.07682},
+}
+
+@misc{moschella2023relative,
+  title={Relative Representations Enable Zero-Shot Latent Space Communication},
+  author={Luca Moschella and Valentino Maiorca and Marco Fumero and Antonio Norelli and Francesco Locatello and Emanuele Rodol{\`a}},
+  year={2023},
+  eprint={2209.15430},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2209.15430},
+}
+
+@misc{theseus2026,
+  title={Transporting Task Vectors Across Different Architectures Without Training},
+  author={Filippo Rinaldi and Aniello Panariello and Giacomo Salici and Angelo Porrello and Simone Calderara},
+  year={2026},
+  eprint={2602.12952},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2602.12952},
+}
+
+@misc{aligned_sae2026,
+  title={Cross-Modal Redundancy and the Geometry of Vision-Language Embeddings},
+  author={Gr{\'e}goire Dhimo{\"i}la and Thomas Fel and Victor Boutin and Agustin Picard},
+  year={2026},
+  eprint={2602.06218},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2602.06218},
+}
+
+@misc{fula2025,
+  title={Model Stitching by Functional Latent Alignment},
+  author={Ioannis Athanasiadis and Anmar Karmush and Michael Felsberg},
+  year={2025},
+  eprint={2505.20142},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2505.20142},
+}
+
+@inproceedings{ifula2026,
+  title={Model Stitching by Invariance-Aware Functional Latent Alignment},
+  author={Ioannis Athanasiadis and Anmar Karmush and Michael Felsberg},
+  booktitle={ICLR},
+  year={2026},
+  url={https://openreview.net/forum?id=hJvcbkf2nO},
+}
+
+@misc{geoib2026,
+  title={GeoIB: Geometry-Aware Information Bottleneck via Statistical-Manifold Compression},
+  author={Weiqi Wang and Zhiyi Tian and Chenhan Zhang and Shui Yu},
+  year={2026},
+  eprint={2602.03906},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2602.03906},
+}
+
+@misc{pereg2026representation,
+  title={Information Theoretic Perspective on Representation Learning},
+  author={Deborah Pereg},
+  year={2026},
+  eprint={2601.11334},
+  archivePrefix={arXiv},
+  primaryClass={cs.IT},
+  url={https://arxiv.org/abs/2601.11334},
+}
+
+@misc{mdl_slt2025,
+  title={Compressibility Measures Complexity: Minimum Description Length Meets Singular Learning Theory},
+  author={Einar Urdshals and Edmund Lau and Jesse Hoogland and Stan van Wingerden and Daniel Murfet},
+  year={2025},
+  eprint={2510.12077},
+  archivePrefix={arXiv},
+  primaryClass={stat.ML},
+  url={https://arxiv.org/abs/2510.12077},
+}
+
+
+% ============================================================================
+% LATENT DESIGN PAPERS
+% ============================================================================
+
+@misc{rombach2022ldm,
+  title={High-Resolution Image Synthesis with Latent Diffusion Models},
+  author={Robin Rombach and Andreas Blattmann and Dominik Lorenz and Patrick Esser and Bj{\"o}rn Ommer},
+  year={2022},
+  eprint={2112.10752},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2112.10752},
+}
+
+@misc{rae2025,
+  title={Diffusion Transformers with Representation Autoencoders},
+  author={Boyang Zheng and Nanye Ma and Shengbang Tong and Saining Xie},
+  year={2025},
+  eprint={2510.11690},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2510.11690},
+}
+
+@inproceedings{eqvae2025,
+  title={{EQ-VAE}: Equivariance Regularized Latent Space for Improved Generative Image Modeling},
+  author={Theodoros Kouzelis and Ioannis Kakogeorgiou and Spyros Gidaris and Nikos Komodakis},
+  booktitle={ICML},
+  year={2025},
+  eprint={2502.09509},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2502.09509},
+}
+
+@inproceedings{dcae2025,
+  title={Deep Compression Autoencoder for Efficient High-Resolution Diffusion Models},
+  author={Junyu Chen and Han Cai and Junsong Chen and Enze Xie and Shang Yang and Haotian Tang and Muyang Li and Yao Lu and Song Han},
+  booktitle={ICLR},
+  year={2025},
+  eprint={2410.10733},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2410.10733},
+}
+
+@misc{rae_scale2026,
+  title={Scaling Text-to-Image Diffusion Transformers with Representation Autoencoders},
+  author={Shengbang Tong and Boyang Zheng and Yiyuan Wang and Liangke Gui and Yuqi Yang and Shuang Brown and Chunting Zhou and Yann LeCun and Saining Xie},
+  year={2026},
+  eprint={2601.16208},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2601.16208},
+}
+
+@misc{fruytier2025sculpting,
+  title={Sculpting Latent Spaces With MMD: Disentanglement With Programmable Priors},
+  author={Quentin Fruytier and Akshay Malhotra and Shahab Hamidi-Rad and Aditya Sant and Aryan Mokhtari and Sujay Sanghavi},
+  year={2025},
+  eprint={2510.11953},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2510.11953},
+}
+
+@misc{yao2025recon_vs_gen,
+  title={Reconstruction vs. Generation: Taming Optimization Dilemma in Latent Diffusion Models},
+  author={Jingfeng Yao and Xinggang Wang},
+  year={2025},
+  eprint={2501.01423},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2501.01423},
+}
+
+@inproceedings{dito2025,
+  title={Diffusion Autoencoders are Scalable Image Tokenizers},
+  author={Yinbo Chen and Rohit Girdhar and Xiaolong Wang and Sai Saketh Rambhatla and Ishan Misra},
+  booktitle={ICML},
+  year={2025},
+  eprint={2501.18593},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2501.18593},
+}
+
+@misc{calvo2026flatdino,
+  title={Laminating Representation Autoencoders for Efficient Diffusion},
+  author={Ram{\'o}n Calvo-Gonz{\'a}lez and Fran{\c{c}}ois Fleuret},
+  year={2026},
+  eprint={2602.04873},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2602.04873},
+}
+
+
+% ============================================================================
+% TRANSPORT/STITCHING PAPERS
+% ============================================================================
+
+@misc{chen2025transferring,
+  title={Transferring Linear Features Across Language Models with Model Stitching},
+  author={Alan Chen and Jack Merullo and Alessandro Stolfo and Ellie Pavlick},
+  year={2025},
+  eprint={2506.06609},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2506.06609},
+}
+
+@inproceedings{kim2025class,
+  title={Exploring and Leveraging Class Vectors for Classifier Editing},
+  author={Jaeik Kim and Jaeyoung Do},
+  booktitle={NeurIPS},
+  year={2025},
+  eprint={2510.11268},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2510.11268},
+}
+
+@misc{sotalign2026,
+  title={{SOTAlign}: Semi-Supervised Alignment of Unimodal Vision and Language Models via Optimal Transport},
+  author={Simon Roschmann and Paul Krzakala and Sonia Mazelet and Quentin Bouniot and Zeynep Akata},
+  year={2026},
+  eprint={2602.23353},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2602.23353},
+}
+
+@misc{moreau2026probing,
+  title={Probing the Geometry of Diffusion Models with the String Method},
+  author={Elio Moreau and Florentin Coeurdoux and Gr{\'e}goire Ferre and Eric Vanden-Eijnden},
+  year={2026},
+  eprint={2602.22122},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2602.22122},
+}
+
+@misc{achara2026multiway,
+  title={Multi-Way Representation Alignment},
+  author={Akshit Achara and Tatiana Gaintseva and Mateo Mahaut and Pritish Chakraborty and Viktor Stenby Johansson and Melih Barsbey and Emanuele Rodol{\`a} and Donato Crisostomi},
+  year={2026},
+  eprint={2602.06205},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2602.06205},
+}
+
+@inproceedings{almudevar2026bridging,
+  title={Bridging Functional and Representational Similarity via Usable Information},
+  author={Almud{\'e}var, Antonio and Ortega, Antonio},
+  booktitle={ICLR},
+  year={2026},
+  eprint={2601.21568},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2601.21568},
+}
+
+
+% ============================================================================
+% CONVERGENCE/DIVERGENCE PAPERS
+% ============================================================================
+
+@misc{park2026convergent,
+  title={Convergent World Representations and Divergent Tasks},
+  author={Core Francisco Park},
+  year={2026},
+  eprint={2602.00533},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2602.00533},
+}
+
+@misc{chawla2026metaothello,
+  title={{MetaOthello}: A Controlled Study of Multiple World Models in Transformers},
+  author={Aviral Chawla and Galen Hall and Juniper Lovato},
+  year={2026},
+  eprint={2602.23164},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2602.23164},
+}
+
+@misc{dunlap2025divergent,
+  title={Discovering Divergent Representations between Text-to-Image Models},
+  author={Lisa Dunlap and Joseph E. Gonzalez and Trevor Darrell and Fabian Caba Heilbron and Josef Sivic and Bryan Russell},
+  year={2025},
+  eprint={2509.08940},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2509.08940},
+}
+
+@article{linsley2025better,
+  title={Better artificial intelligence does not mean better models of biology},
+  author={Drew Linsley and Pinyuan Feng and Thomas Serre},
+  journal={Trends in Cognitive Sciences},
+  year={2025},
+  doi={10.1016/j.tics.2025.11.016},
+  url={https://doi.org/10.1016/j.tics.2025.11.016},
+}
+
+@misc{nielsen2026logit,
+  title={Logit Distance Bounds Representational Similarity},
+  author={Beatrix M. G. Nielsen and Emanuele Marconato and Luigi Gresele and Andrea Dittadi and Simon Buchholz},
+  year={2026},
+  eprint={2602.15438},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2602.15438},
+}
+
+@misc{billa2026anatomy,
+  title={The Geometric Anatomy of Capability Acquisition in Transformers},
+  author={Jayadev Billa},
+  year={2026},
+  eprint={2602.15997},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2602.15997},
+}
+
+@misc{tian2025distillation,
+  title={Distillation Dynamics: Towards Understanding Feature-Based Distillation in Vision Transformers},
+  author={Huiyuan Tian and Bonan Xu and Shijian Li},
+  year={2025},
+  eprint={2511.06848},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2511.06848},
+}
+
+
+% ============================================================================
+% NEUROSCIENCE PAPERS
+% ============================================================================
+
+@article{soni2024metric,
+  title={Conclusions about Neural Network to Brain Alignment are Profoundly Impacted by the Similarity Measure},
+  author={Soni, Ansh and Srivastava, Sudhanshu and Kording, Konrad and Khosla, Meenakshi},
+  journal={bioRxiv},
+  year={2024},
+  doi={10.1101/2024.08.07.607035},
+  url={https://doi.org/10.1101/2024.08.07.607035},
+}
+
+@article{wakhloo2026manifold,
+  title={Neural Population Geometry and Optimal Coding of Tasks with Shared Latent Structure},
+  author={Albert J. Wakhloo and Will Slatton and SueYeon Chung},
+  journal={Nature Neuroscience},
+  volume={29},
+  pages={682--692},
+  year={2026},
+  doi={10.1038/s41593-025-02183-y},
+  url={https://doi.org/10.1038/s41593-025-02183-y},
+}
+
+@misc{kapoor2025convergent,
+  title={Bridging Critical Gaps in Convergent Learning: How Representational Alignment Evolves Across Layers, Training, and Distribution Shifts},
+  author={Chaitanya Kapoor and Sudhanshu Srivastava and Meenakshi Khosla},
+  year={2025},
+  eprint={2502.18710},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2502.18710},
+}
+
+
+% ============================================================================
+% INFORMATION THEORY PAPERS
+% ============================================================================
+
+@misc{grokking_complexity2025,
+  title={The Complexity Dynamics of Grokking},
+  author={Branton DeMoss and Silvia Sapora and Jakob Foerster and Nick Hawes and Ingmar Posner},
+  year={2025},
+  eprint={2412.09810},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2412.09810},
+}
+
+@inproceedings{roy2007effective,
+  title={The Effective Rank: A Measure of Effective Dimensionality},
+  author={Olivier Roy and Martin Vetterli},
+  booktitle={2007 15th European Signal Processing Conference},
+  year={2007},
+  pages={606--610},
+  publisher={IEEE},
+  url={https://ieeexplore.ieee.org/document/7098875},
+}
+
+
+% ============================================================================
+% FOUNDATIONAL/OTHER PAPERS
+% ============================================================================
+
+@misc{kornblith2019similarity,
+  title={Similarity of Neural Network Representations Revisited},
+  author={Simon Kornblith and Mohammad Norouzi and Honglak Lee and Geoffrey Hinton},
+  year={2019},
+  eprint={1905.00414},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/1905.00414},
+}
+
+@misc{chameleon2024,
+  title={Chameleon: Mixed-Modal Early-Fusion Foundation Models},
+  author={{Chameleon Team}},
+  year={2024},
+  eprint={2405.09818},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2405.09818},
+}
+
+@misc{transfusion2025,
+  title={Transfusion: Predict the Next Token and Diffuse Images with One Multi-Modal Model},
+  author={Chunting Zhou and Lili Yu and Arun Babu and Kushal Tirumala and Michihiro Yasunaga and Leonid Shamis and Jacob Kahn and Xuezhe Ma and Luke Zettlemoyer and Omer Levy},
+  year={2025},
+  eprint={2408.11039},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2408.11039},
+}
+
+
+% ============================================================================
+% PHASE 1 ADDITIONS: INFORMATION BOTTLENECK & RATE-DISTORTION
+% ============================================================================
+
+@misc{tishby1999information,
+  title={The Information Bottleneck Method},
+  author={Naftali Tishby and Fernando C. Pereira and William Bialek},
+  year={1999},
+  eprint={physics/0004057},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/physics/0004057},
+}
+
+@misc{shwartzziv2017opening,
+  title={Opening the Black Box of Deep Neural Networks via Information},
+  author={Ravid Shwartz-Ziv and Naftali Tishby},
+  year={2017},
+  eprint={1703.00810},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/1703.00810},
+}
+
+@inproceedings{alemi2017deep,
+  title={Deep Variational Information Bottleneck},
+  author={Alexander A. Alemi and Ian Fischer and Joshua V. Dillon and Kevin Murphy},
+  booktitle={ICLR},
+  year={2017},
+  eprint={1612.00410},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/1612.00410},
+}
+
+@article{saxe2018information,
+  title={On the Information Bottleneck Theory of Deep Learning},
+  author={Andrew M. Saxe and Yamini Bansal and Joel Dapello and Madhu Advani and Artemy Kolchinsky and Brendan D. Tracey and David D. Cox},
+  journal={Journal of Statistical Mechanics: Theory and Experiment},
+  volume={2019},
+  number={12},
+  pages={124020},
+  year={2019},
+  doi={10.1088/1742-5468/ab3985},
+  url={https://doi.org/10.1088/1742-5468/ab3985},
+}
+
+@inproceedings{federici2020learning,
+  title={Learning Robust Representations via Multi-View Information Bottleneck},
+  author={Marco Federici and Anjan Dutta and Patrick Forr{\'e} and Nate Kushman and Zeynep Akata},
+  booktitle={ICLR},
+  year={2020},
+  eprint={2002.07017},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2002.07017},
+}
+
+
+% ============================================================================
+% PHASE 1 ADDITIONS: SIMILARITY & ALIGNMENT METRICS
+% ============================================================================
+
+@inproceedings{raghu2017svcca,
+  title={{SVCCA}: Singular Vector Canonical Correlation Analysis for Deep Learning Dynamics and Interpretability},
+  author={Maithra Raghu and Justin Gilmer and Jason Yosinski and Jascha Sohl-Dickstein},
+  booktitle={NeurIPS},
+  year={2017},
+  eprint={1706.05806},
+  archivePrefix={arXiv},
+  primaryClass={stat.ML},
+  url={https://arxiv.org/abs/1706.05806},
+}
+
+@inproceedings{morcos2018pwcca,
+  title={Insights on Representational Similarity in Neural Networks with Canonical Correlation},
+  author={Ari S. Morcos and Maithra Raghu and Samy Bengio},
+  booktitle={NeurIPS},
+  year={2018},
+  eprint={1806.05759},
+  archivePrefix={arXiv},
+  primaryClass={stat.ML},
+  url={https://arxiv.org/abs/1806.05759},
+}
+
+@article{kriegeskorte2008rsa,
+  title={Representational Similarity Analysis -- Connecting the Branches of Systems Neuroscience},
+  author={Nikolaus Kriegeskorte and Marieke Mur and Peter Bandettini},
+  journal={Frontiers in Systems Neuroscience},
+  volume={2},
+  year={2008},
+  doi={10.3389/neuro.06.004.2008},
+}
+
+@misc{klabunde2023similarity,
+  title={Similarity of Neural Network Models: A Survey of Functional and Representational Measures},
+  author={Max Klabunde and Tobias Schumacher and Markus Strohmaier and Florian Lemmerich},
+  year={2023},
+  eprint={2305.06329},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2305.06329},
+}
+
+@inproceedings{williams2021generalized,
+  title={Generalized Shape Metrics on Neural Representations},
+  author={Alex H. Williams and Erin Kunz and Simon Kornblith and Scott W. Linderman},
+  booktitle={NeurIPS},
+  year={2021},
+  eprint={2110.14739},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2110.14739},
+}
+
+@inproceedings{ding2021grounding,
+  title={Grounding Representation Similarity Through Statistical Testing},
+  author={Frances Ding and Jean-Stanislas Denain and Jacob Steinhardt},
+  booktitle={NeurIPS},
+  year={2021},
+  eprint={2108.01661},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2108.01661},
+}
+
+@inproceedings{barannikov2022rtd,
+  title={Representation Topology Divergence: A Method for Comparing Neural Network Representations},
+  author={Serguei Barannikov and Ilya Trofimov and Nikita Balabin and Evgeny Burnaev},
+  booktitle={ICML},
+  year={2022},
+  eprint={2201.00058},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2201.00058},
+}
+
+@misc{sucholutsky2023getting,
+  title={Getting Aligned on Representational Alignment},
+  author={Ilia Sucholutsky and Lukas Muttenthaler and Adrian Weller and Andi Peng and Andreea Bobu and Been Kim and Bradley C. Love and Erin Grant and Jascha Achterberg and Joshua B. Tenenbaum and Katherine M. Collins and Katherine L. Hermann and Kerem Oktar and Klaus Greff and Martin N. Hebart and Nori Jacoby and Qiuyi Zhang and Raja Marjieh and Robert Geirhos and Sherol Chen and Simon Kornblith and Sunayana Rane and Talia Konkle and Thomas P. O'Connell and Thomas Unterthiner and Andrew K. Lampinen and Klaus-Robert M{\"u}ller and Mariya Toneva and Thomas L. Griffiths},
+  year={2023},
+  eprint={2310.13018},
+  archivePrefix={arXiv},
+  primaryClass={q-bio.NC},
+  url={https://arxiv.org/abs/2310.13018},
+}
+
+
+% ============================================================================
+% PHASE 1 ADDITIONS: VAE & GENERATIVE FOUNDATIONS
+% ============================================================================
+
+@misc{kingma2014vae,
+  title={Auto-Encoding Variational Bayes},
+  author={Diederik P. Kingma and Max Welling},
+  year={2014},
+  eprint={1312.6114},
+  archivePrefix={arXiv},
+  primaryClass={stat.ML},
+  url={https://arxiv.org/abs/1312.6114},
+}
+
+@inproceedings{oord2017vqvae,
+  title={Neural Discrete Representation Learning},
+  author={Aaron van den Oord and Oriol Vinyals and Koray Kavukcuoglu},
+  booktitle={NeurIPS},
+  year={2017},
+  eprint={1711.00937},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/1711.00937},
+}
+
+@inproceedings{razavi2019vqvae2,
+  title={Generating Diverse High-Fidelity Images with {VQ-VAE-2}},
+  author={Ali Razavi and Aaron van den Oord and Oriol Vinyals},
+  booktitle={NeurIPS},
+  year={2019},
+  eprint={1906.00446},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/1906.00446},
+}
+
+@inproceedings{higgins2017betavae,
+  title={$\beta$-{VAE}: Learning Basic Visual Concepts with a Constrained Variational Framework},
+  author={Irina Higgins and Loic Matthey and Arka Pal and Christopher Burgess and Xavier Glorot and Matthew Botvinick and Shakir Mohamed and Alexander Lerchner},
+  booktitle={ICLR},
+  year={2017},
+}
+
+@inproceedings{ho2020ddpm,
+  title={Denoising Diffusion Probabilistic Models},
+  author={Jonathan Ho and Ajay Jain and Pieter Abbeel},
+  booktitle={NeurIPS},
+  year={2020},
+  eprint={2006.11239},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2006.11239},
+}
+
+@inproceedings{song2021score,
+  title={Score-Based Generative Modeling through Stochastic Differential Equations},
+  author={Yang Song and Jascha Sohl-Dickstein and Diederik P. Kingma and Abhishek Kumar and Stefano Ermon and Ben Poole},
+  booktitle={ICLR},
+  year={2021},
+  eprint={2011.13456},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2011.13456},
+}
+
+@misc{ho2022classifierfree,
+  title={Classifier-Free Diffusion Guidance},
+  author={Jonathan Ho and Tim Salimans},
+  year={2022},
+  eprint={2207.12598},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2207.12598},
+}
+
+@inproceedings{lipman2023flow,
+  title={Flow Matching for Generative Modeling},
+  author={Yaron Lipman and Ricky T. Q. Chen and Heli Ben-Hamu and Maximilian Nickel and Matthew Le},
+  booktitle={ICLR},
+  year={2023},
+  eprint={2210.02747},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2210.02747},
+}
+
+
+% ============================================================================
+% PHASE 1 ADDITIONS: SELF-SUPERVISED LEARNING FOUNDATIONS
+% ============================================================================
+
+@inproceedings{radford2021clip,
+  title={Learning Transferable Visual Models From Natural Language Supervision},
+  author={Alec Radford and Jong Wook Kim and Chris Hallacy and Aditya Ramesh and Gabriel Goh and Sandhini Agarwal and Girish Sastry and Amanda Askell and Pamela Mishkin and Jack Clark and Gretchen Krueger and Ilya Sutskever},
+  booktitle={ICML},
+  year={2021},
+  eprint={2103.00020},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2103.00020},
+}
+
+@inproceedings{caron2021dino,
+  title={Emerging Properties in Self-Supervised Vision Transformers},
+  author={Mathilde Caron and Hugo Touvron and Ishan Misra and Herv{\'e} J{\'e}gou and Julien Mairal and Piotr Bojanowski and Armand Joulin},
+  booktitle={ICCV},
+  year={2021},
+  eprint={2104.14294},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2104.14294},
+}
+
+@article{oquab2024dinov2,
+  title={{DINOv2}: Learning Robust Visual Features without Supervision},
+  author={Maxime Oquab and Timoth{\'e}e Darcet and Th{\'e}o Moutakanni and Huy Vo and Marc Szafraniec and Vasil Khalidov and Pierre Fernandez and Daniel Haziza and Francisco Massa and Alaaeldin El-Nouby and Mahmoud Assran and Nicolas Ballas and Wojciech Galuba and Russell Howes and Po-Yao Huang and Shang-Wen Li and Ishan Misra and Michael Rabbat and Vasu Sharma and Gabriel Synnaeve and Hu Xu and Herv{\'e} J{\'e}gou and Julien Mairal and Patrick Labatut and Armand Joulin and Piotr Bojanowski},
+  journal={TMLR},
+  year={2024},
+  eprint={2304.07193},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2304.07193},
+}
+
+@inproceedings{he2022mae,
+  title={Masked Autoencoders Are Scalable Vision Learners},
+  author={Kaiming He and Xinlei Chen and Saining Xie and Yanghao Li and Piotr Doll{\'a}r and Ross Girshick},
+  booktitle={CVPR},
+  year={2022},
+  eprint={2111.06377},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2111.06377},
+}
+
+@inproceedings{chen2020simclr,
+  title={A Simple Framework for Contrastive Learning of Visual Representations},
+  author={Ting Chen and Simon Kornblith and Mohammad Norouzi and Geoffrey Hinton},
+  booktitle={ICML},
+  year={2020},
+  eprint={2002.05709},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2002.05709},
+}
+
+@inproceedings{grill2020byol,
+  title={Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning},
+  author={Jean-Bastien Grill and Florian Strub and Florent Altch{\'e} and Corentin Tallec and Pierre H. Richemond and Elena Buchatskaya and Carl Doersch and Bernardo Avila Pires and Zhaohan Daniel Guo and Mohammad Gheshlaghi Azar and Bilal Piot and Koray Kavukcuoglu and R{\'e}mi Munos and Michal Valko},
+  booktitle={NeurIPS},
+  year={2020},
+  eprint={2006.07733},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2006.07733},
+}
+
+@inproceedings{he2020moco,
+  title={Momentum Contrast for Unsupervised Visual Representation Learning},
+  author={Kaiming He and Haoqi Fan and Yuxin Wu and Saining Xie and Ross Girshick},
+  booktitle={CVPR},
+  year={2020},
+  eprint={1911.05722},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/1911.05722},
+}
+
+@inproceedings{bao2022beit,
+  title={{BEiT}: {BERT} Pre-Training of Image Transformers},
+  author={Hangbo Bao and Li Dong and Songhao Piao and Furu Wei},
+  booktitle={ICLR},
+  year={2022},
+  eprint={2106.08254},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2106.08254},
+}
+
+
+% ============================================================================
+% PHASE 1 ADDITIONS: NEURAL COLLAPSE & SCALING LAWS
+% ============================================================================
+
+@article{papyan2020neural,
+  title={Prevalence of Neural Collapse during the Terminal Phase of Deep Learning Training},
+  author={Vardan Papyan and X. Y. Han and David L. Donoho},
+  journal={Proceedings of the National Academy of Sciences},
+  volume={117},
+  number={40},
+  pages={24652--24663},
+  year={2020},
+  doi={10.1073/pnas.2015509117},
+}
+
+@misc{kaplan2020scaling,
+  title={Scaling Laws for Neural Language Models},
+  author={Jared Kaplan and Sam McCandlish and Tom Henighan and Tom B. Brown and Benjamin Chess and Rewon Child and Scott Gray and Alec Radford and Jeffrey Wu and Dario Amodei},
+  year={2020},
+  eprint={2001.08361},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2001.08361},
+}
+
+@inproceedings{hoffmann2022chinchilla,
+  title={Training Compute-Optimal Large Language Models},
+  author={Jordan Hoffmann and Sebastian Borgeaud and Arthur Mensch and Elena Buchatskaya and Trevor Cai and Eliza Rutherford and Diego de Las Casas and Lisa Anne Hendricks and Johannes Welbl and Aidan Clark and Tom Hennigan and Eric Noland and Katie Millican and George van den Driessche and Bogdan Damoc and Aurelia Guy and Simon Osindero and Karen Simonyan and Erich Elsen and Jack W. Rae and Oriol Vinyals and Laurent Sifre},
+  booktitle={NeurIPS},
+  year={2022},
+  eprint={2203.15556},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2203.15556},
+}
+
+@inproceedings{cherti2023reproducible,
+  title={Reproducible Scaling Laws for Contrastive Language-Image Learning},
+  author={Mehdi Cherti and Romain Beaumont and Ross Wightman and Mitchell Wortsman and Gabriel Ilharco and Cade Gordon and Christoph Schuhmann and Ludwig Schmidt and Jenia Jitsev},
+  booktitle={CVPR},
+  year={2023},
+  eprint={2212.07143},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2212.07143},
+}
+
+
+% ============================================================================
+% PHASE 1 ADDITIONS: MODEL MERGING
+% ============================================================================
+
+@inproceedings{ilharco2023editing,
+  title={Editing Models with Task Arithmetic},
+  author={Gabriel Ilharco and Marco Tulio Ribeiro and Mitchell Wortsman and Ludwig Schmidt and Hannaneh Hajishirzi and Ali Farhadi},
+  booktitle={ICLR},
+  year={2023},
+  eprint={2212.04089},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2212.04089},
+}
+
+@inproceedings{yadav2023ties,
+  title={{TIES}-Merging: Resolving Interference When Merging Models},
+  author={Prateek Yadav and Derek Tam and Leshem Choshen and Colin Raffel and Mohit Bansal},
+  booktitle={NeurIPS},
+  year={2023},
+  eprint={2306.01708},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2306.01708},
+}
+
+@inproceedings{yu2024dare,
+  title={Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch},
+  author={Le Yu and Bowen Yu and Haiyang Yu and Fei Huang and Yongbin Li},
+  booktitle={ICML},
+  year={2024},
+  eprint={2311.03099},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2311.03099},
+}
+
+@inproceedings{wortsman2022soups,
+  title={Model Soups: Averaging Weights of Multiple Fine-tuned Models Improves Accuracy without Increasing Inference Time},
+  author={Mitchell Wortsman and Gabriel Ilharco and Samir Yitzhak Gadre and Rebecca Roelofs and Raphael Gontijo-Lopes and Ari S. Morcos and Hongseok Namkoong and Ali Farhadi and Yair Carmon and Simon Kornblith and Ludwig Schmidt},
+  booktitle={ICML},
+  year={2022},
+  eprint={2203.05482},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2203.05482},
+}
+
+@inproceedings{matena2022fisher,
+  title={Merging Models with Fisher-Weighted Averaging},
+  author={Michael S. Matena and Colin Raffel},
+  booktitle={NeurIPS},
+  year={2022},
+  eprint={2111.09832},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2111.09832},
+}
+
+@inproceedings{ainsworth2023rebasin,
+  title={Git Re-Basin: Merging Models Modulo Permutation Symmetries},
+  author={Samuel K. Ainsworth and Jonathan Hayase and Siddhartha Srinivasa},
+  booktitle={ICLR},
+  year={2023},
+  eprint={2209.04836},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2209.04836},
+}
+
+@inproceedings{frankle2020linear,
+  title={Linear Mode Connectivity and the Lottery Ticket Hypothesis},
+  author={Jonathan Frankle and Gintare Karolina Dziugaite and Daniel M. Roy and Michael Carbin},
+  booktitle={ICML},
+  year={2020},
+  eprint={1912.05671},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/1912.05671},
+}
+
+@article{yadav2025moerging,
+  title={A Survey on Model {MoErging}: Recycling and Routing Among Specialized Experts for Collaborative Learning},
+  author={Prateek Yadav and Colin Raffel and Mohammed Muqeeth and Lucas Caccia and Haokun Liu and Tianlong Chen and Mohit Bansal and Leshem Choshen and Alessandro Sordoni},
+  journal={TMLR},
+  year={2025},
+}
+
+@inproceedings{stoica2024zipit,
+  title={{ZipIt!} Merging Models from Different Tasks without Training},
+  author={George Stoica and Daniel Bolya and Jakob Bjorner and Taylor Hearn and Judy Hoffman},
+  booktitle={ICLR},
+  year={2024},
+  eprint={2305.03053},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2305.03053},
+}
+
+
+% ============================================================================
+% PHASE 1 ADDITIONS: NEUROSCIENCE RSA
+% ============================================================================
+
+@article{yamins2014hierarchical,
+  title={Performance-Optimized Hierarchical Models Predict Neural Responses in Higher Visual Cortex},
+  author={Daniel L. K. Yamins and Ha Hong and Charles F. Cadieu and Ethan A. Solomon and Darren Seibert and James J. DiCarlo},
+  journal={Proceedings of the National Academy of Sciences},
+  volume={111},
+  number={23},
+  pages={8619--8624},
+  year={2014},
+  doi={10.1073/pnas.1403112111},
+}
+
+@misc{conwell2023what,
+  title={What Can 1.8 Billion Regressions Tell Us About the Pressures Shaping High-Level Visual Representation in Brains and Machines?},
+  author={Colin Conwell and Jacob S. Prince and Kendrick N. Kay and George A. Alvarez and Talia Konkle},
+  year={2022},
+  doi={10.1101/2022.03.28.485868},
+  journal={bioRxiv},
+  url={https://doi.org/10.1101/2022.03.28.485868},
+}
+
+
+% ============================================================================
+% PHASE 1 ADDITIONS: OPTIMAL TRANSPORT
+% ============================================================================
+
+@article{peyre2019computational,
+  title={Computational Optimal Transport: With Applications to Data Science},
+  author={Gabriel Peyr{\'e} and Marco Cuturi},
+  journal={Foundations and Trends in Machine Learning},
+  volume={11},
+  number={5--6},
+  pages={355--607},
+  year={2019},
+  doi={10.1561/2200000073},
+}
+
+@inproceedings{cuturi2013sinkhorn,
+  title={Sinkhorn Distances: Lightspeed Computation of Optimal Transport},
+  author={Marco Cuturi},
+  booktitle={NeurIPS},
+  year={2013},
+}
+
+@inproceedings{alvarez2018gromov,
+  title={Gromov-{W}asserstein Alignment of Word Embedding Spaces},
+  author={David Alvarez-Melis and Tommi S. Jaakkola},
+  booktitle={EMNLP},
+  year={2018},
+  eprint={1809.00013},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/1809.00013},
+}
+
+@article{courty2017ot,
+  title={Optimal Transport for Domain Adaptation},
+  author={Nicolas Courty and R{\'e}mi Flamary and Devis Tuia and Alain Rakotomamonjy},
+  journal={IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume={39},
+  number={9},
+  pages={1853--1865},
+  year={2017},
+  doi={10.1109/TPAMI.2016.2615921},
+}
+
+
+% ============================================================================
+% PHASE 1 ADDITIONS: LLM REPRESENTATIONS
+% ============================================================================
+
+@misc{bricken2023monosemanticity,
+  title={Towards Monosemanticity: Decomposing Language Models With Dictionary Learning},
+  author={Trenton Bricken and Adly Templeton and Joshua Batson and Brian Chen and Adam Jermyn and Tom Conerly and Nick Turner and Cem Anil and Carson Denison and Amanda Askell and Robert Lasenby and Yifan Wu and Shauna Kravec and Nicholas Schiefer and Tim Maxwell and Nicholas Joseph and Zac Hatfield-Dodds and Alex Tamkin and Karina Nguyen and Brayden McLean and Josiah E. Burke and Tristan Hume and Shan Carter and Tom Henighan and Christopher Olah},
+  year={2023},
+  note={Anthropic Research},
+  url={https://transformer-circuits.pub/2023/monosemantic-features},
+}
+
+@misc{templeton2024scaling,
+  title={Scaling Monosemanticity: Extracting Interpretable Features from {Claude} 3 {Sonnet}},
+  author={Adly Templeton and Tom Conerly and Jonathan Marcus and Jack Clark and Yan Shlegeris and Trenton Bricken and Joshua Batson and Jared Kaplan and Tom Henighan and Cem Anil and Sam McCandlish and Dario Amodei and Christopher Olah},
+  year={2024},
+  note={Anthropic Research},
+  url={https://transformer-circuits.pub/2024/scaling-monosemanticity},
+}
+
+@inproceedings{todd2024function,
+  title={Function Vectors in Large Language Models},
+  author={Eric Todd and Millicent L. Li and Arnab Sen Sharma and Aaron Mueller and Byron C. Wallace and David Bau},
+  booktitle={ICLR},
+  year={2024},
+  eprint={2310.15213},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2310.15213},
+}
+
+@inproceedings{gurnee2024language,
+  title={Language Models Represent Space and Time},
+  author={Wes Gurnee and Max Tegmark},
+  booktitle={ICLR},
+  year={2024},
+  eprint={2310.02207},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2310.02207},
+}
+
+@inproceedings{hernandez2024linearity,
+  title={Linearity of Relation Decoding in Transformer Language Models},
+  author={Evan Hernandez and Arnab Sen Sharma and Tal Haklay and Kevin Meng and Martin Wattenberg and Jacob Andreas and Yonatan Belinkov and David Bau},
+  booktitle={ICLR},
+  year={2024},
+  eprint={2308.09124},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2308.09124},
+}
+
+
+% ============================================================================
+% PHASE 1 ADDITIONS: MULTIMODAL & VISUAL TOKENIZATION
+% ============================================================================
+
+@inproceedings{zhai2023siglip,
+  title={Sigmoid Loss for Language Image Pre-Training},
+  author={Xiaohua Zhai and Basil Mustafa and Alexander Kolesnikov and Lucas Beyer},
+  booktitle={ICCV},
+  year={2023},
+  eprint={2303.15343},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2303.15343},
+}
+
+@inproceedings{liu2024llava,
+  title={Visual Instruction Tuning},
+  author={Haotian Liu and Chunyuan Li and Qingyang Wu and Yong Jae Lee},
+  booktitle={NeurIPS},
+  year={2024},
+  eprint={2304.08485},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2304.08485},
+}
+
+@inproceedings{esser2024sd3,
+  title={Scaling Rectified Flow Transformers for High-Resolution Image Synthesis},
+  author={Patrick Esser and Sumith Kulal and Andreas Blattmann and Rahim Entezari and Jonas M{\"u}ller and Harry Saini and Yam Levi and Dominik Lorenz and Axel Sauer and Frederic Boesel and Dustin Podell and Tim Dockhorn and Zion English and Kyle Lacey and Alex Goodwin and Yannik Marek and Robin Rombach},
+  booktitle={ICML},
+  year={2024},
+  eprint={2403.03206},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2403.03206},
+}
+
+@inproceedings{esser2021taming,
+  title={Taming Transformers for High-Resolution Image Synthesis},
+  author={Patrick Esser and Robin Rombach and Bj{\"o}rn Ommer},
+  booktitle={CVPR},
+  year={2021},
+  eprint={2012.09841},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2012.09841},
+}
+
+
+% ============================================================================
+% PHASE 1 ADDITIONS: REPRESENTATION LEARNING FOUNDATIONS
+% ============================================================================
+
+@article{bengio2013representation,
+  title={Representation Learning: A Review and New Perspectives},
+  author={Yoshua Bengio and Aaron Courville and Pascal Vincent},
+  journal={IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume={35},
+  number={8},
+  pages={1798--1828},
+  year={2013},
+  doi={10.1109/TPAMI.2013.50},
+}
+
+% ============================================================================
+% PHASE 1 EXPANSION - BATCH 3: Additional references (cross-lingual, theory,
+% LLM internals, alignment, multimodal, info theory, distillation, scaling)
+% ============================================================================
+
+% ============================================================================
+% BCCT Survey Paper - Additional References
+% Organized by Category for Direct Append to references.bib
+% Total: ~35-40 papers
+% ============================================================================
+
+% ============================================================================
+% Category 1: Cross-lingual & multilingual representations
+% ============================================================================
+
+@inproceedings{conneau2020xlmr,
+  title = "Unsupervised Cross-lingual Representation Learning at Scale",
+  author = "Conneau, Alexis  and
+    Khandelwal, Kartikay  and
+    Goyal, Naman  and
+    Chaudhary, Vishrav  and
+    Wenzek, Guillaume  and
+    Guzm{\'a}n, Francisco  and
+    Grave, Edouard  and
+    Ott, Myle  and
+    Zettlemoyer, Luke  and
+    Stoyanov, Veselin",
+  editor = "Jurafsky, Dan  and
+    Chai, Joyce  and
+    Schluter, Natalie  and
+    Tetreault, Joel",
+  booktitle = "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+  month = jul,
+  year = "2020",
+  address = "Online",
+  publisher = "Association for Computational Linguistics",
+  url = "https://aclanthology.org/2020.acl-main.747/",
+  doi = "10.18653/v1/2020.acl-main.747",
+  pages = "8440--8451"
+}
+
+@inproceedings{pires2019multilingual,
+  title = "How multilingual is Multilingual {BERT}?",
+  author = "Pires, Telmo  and
+    Schlinger, Eva  and
+    Garrette, Dan",
+  editor = "Korhonen, Anna  and
+    Traum, David  and
+    M{\'a}rquez, Llu{\'\i}s",
+  booktitle = "Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics",
+  month = jul,
+  year = "2019",
+  address = "Florence, Italy",
+  publisher = "Association for Computational Linguistics",
+  url = "https://aclanthology.org/P19-1493/",
+  doi = "10.18653/v1/P19-1493",
+  pages = "4996--5001"
+}
+
+@inproceedings{wu2019beto,
+  title = "Beto, Bentz, Becas: The Surprising Cross-Lingual Effectiveness of {BERT}",
+  author = "Wu, Shijie  and
+    Dredze, Mark",
+  editor = "Inui, Kentaro  and
+    Jiang, Jing  and
+    Ng, Vincent  and
+    Wan, Xiaojun",
+  booktitle = "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)",
+  month = nov,
+  year = "2019",
+  address = "Hong Kong, China",
+  publisher = "Association for Computational Linguistics",
+  url = "https://aclanthology.org/D19-1077/",
+  doi = "10.18653/v1/D19-1077",
+  pages = "833--844"
+}
+
+@inproceedings{muennighoff2023crosslingual,
+  title={Crosslingual Generalization through Multitask Finetuning},
+  author={Muennighoff, Niklas and Wang, Thomas and Sutawika, Lintang and Roberts, Adam and Biderman, Stella and Le Scao, Teven and Bari, M. Saiful and Shen, Sheng and Yong, Zheng Xin and Schoelkopf, Hailey and Tang, Xiangru and Radev, Dragomir and Aji, Alham Fikri and Almubarak, Khalid and Albanie, Samuel and Alyafeai, Zaid and Webson, Albert and Raff, Edward and Raffel, Colin},
+  booktitle={Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={15991--16111},
+  year={2023},
+  doi={10.18653/v1/2023.acl-long.891},
+  url={https://aclanthology.org/2023.acl-long.891/}
+}
+
+% ============================================================================
+% Category 2: Representation learning theory
+% ============================================================================
+
+@misc{bardes2022vicreg,
+  title={VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning},
+  author={Bardes, Adrien  and
+    Ponce, Jean  and
+    LeCun, Yann},
+  year={2022},
+  eprint={2105.04906},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  note={Accepted at ICLR 2022},
+  url={https://arxiv.org/abs/2105.04906}
+}
+
+@misc{assran2023ijepa,
+  title={Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture},
+  author={Assran, Mahmoud  and
+    Duval, Quentin  and
+    Misra, Ishan  and
+    Bojanowski, Piotr  and
+    Vincent, Pascal  and
+    Rabbat, Michael  and
+    LeCun, Yann  and
+    Ballas, Nicolas},
+  year={2023},
+  eprint={2301.08243},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  note={2023 IEEE/CVF International Conference on Computer Vision},
+  url={https://arxiv.org/abs/2301.08243}
+}
+
+@article{arora2019latent,
+  title={A Latent Variable Model Approach to PMI-based Word Embeddings},
+  author={Arora, Sanjeev  and
+    Li, Yuanzhi  and
+    Liang, Yingyu  and
+    Ma, Tengyu  and
+    Risteski, Andrej},
+  journal={Transactions of the Association for Computational Linguistics},
+  volume={4},
+  pages={385--399},
+  year={2016},
+  doi={10.1162/tacl_a_00106},
+  url={https://aclanthology.org/Q16-1028/}
+}
+
+@misc{zbontar2021barlow,
+  title={Barlow Twins: Self-Supervised Learning via Redundancy Reduction},
+  author={Zbontar, Jure  and
+    Jing, Li  and
+    Misra, Ishan  and
+    LeCun, Yann  and
+    Hadsell, Michael},
+  year={2021},
+  eprint={2103.03230},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  note={Accepted at ICML 2021},
+  url={https://arxiv.org/abs/2103.03230}
+}
+
+@misc{tian2021understanding,
+  title={Understanding Self-Supervised Learning Dynamics without Contrastive Pairs},
+  author={Tian, Yuandong and Chen, Xinlei and Ganguli, Surya},
+  year={2021},
+  eprint={2102.06810},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Accepted at ICML 2021},
+  url={https://arxiv.org/abs/2102.06810}
+}
+
+@misc{garrido2023duality,
+  title={On the duality between contrastive and non-contrastive self-supervised learning},
+  author={Garrido, Quentin and Chen, Yubei and Bardes, Adrien and Najman, Laurent and LeCun, Yann},
+  year={2023},
+  eprint={2206.02574},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Accepted at ICLR 2023},
+  url={https://arxiv.org/abs/2206.02574}
+}
+
+% ============================================================================
+% Category 3: LLM internal representations
+% ============================================================================
+
+@misc{elhage2022toymodels,
+  title={Toy Models of Superposition},
+  author={Elhage, Nelson  and
+    Hume, Tristan  and
+    Olsson, Catherine  and
+    Schiefer, Nicholas  and
+    Henighan, Tom  and
+    Kravec, Shauna  and
+    Hatfield-Dodds, Zac  and
+    Lasenby, Robert  and
+    Drain, Dawn  and
+    Chen, Carol  and
+    Grosse, Roger  and
+    McCandlish, Sam  and
+    Kaplan, Jared  and
+    Amodei, Dario  and
+    Wattenberg, Martin  and
+    Olah, Christopher},
+  year={2022},
+  eprint={2209.10652},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Also available at \url{https://transformer-circuits.pub/2022/toy_model/index.html}},
+  url={https://arxiv.org/abs/2209.10652}
+}
+
+@misc{li2024othello,
+  title={Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task},
+  author={Li, Kenneth  and
+    Hopkins, Aspen K.  and
+    Bau, David  and
+    Vi{\'e}gas, Fernanda  and
+    Pfister, Hanspeter  and
+    Wattenberg, Martin},
+  year={2024},
+  eprint={2210.13382},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={ICLR 2023 oral (notable-top-5\%)},
+  url={https://arxiv.org/abs/2210.13382}
+}
+
+@misc{nanda2023grokking,
+  title={Progress Measures for Grokking via Mechanistic Interpretability},
+  author={Nanda, Neel and Chan, Lawrence and Lieberum, Tom and Smith, Jess and Steinhardt, Jacob},
+  year={2023},
+  eprint={2301.05217},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Accepted at ICLR 2023},
+  url={https://arxiv.org/abs/2301.05217}
+}
+
+@article{olah2017feature,
+  title={Feature Visualization},
+  author={Olah, Chris  and
+    Mordvintsev, Alexander  and
+    Schubert, Ludwig},
+  journal={Distill},
+  volume={1},
+  number={3},
+  year={2017},
+  url={https://distill.pub/2017/feature-visualization/}
+}
+
+@misc{bills2023explaining,
+  title={Language Models can Explain Neurons in Language Models},
+  author={Leike, Jan and Wu, Jeffrey and Bills, Steven and Saunders, William and Gao, Leo and Tillman, Henk and Mossing, Daniel},
+  year={2023},
+  note={OpenAI research report},
+  url={https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html}
+}
+
+@misc{cunningham2024sparse,
+  title={Sparse Autoencoders Find Highly Interpretable Features in Language Models},
+  author={Cunningham, Hoagy and Ewart, Aidan and Riggs, Logan and Huben, Robert and Sharkey, Lee},
+  year={2023},
+  eprint={2309.08600},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Accepted at ICLR 2024},
+  url={https://arxiv.org/abs/2309.08600}
+}
+
+% ============================================================================
+% Category 4: Alignment/stitching extensions
+% ============================================================================
+
+@inproceedings{lenc2015understanding,
+  title={Understanding Image Representations by Measuring Their Equivariance and Equivalence},
+  author={Lenc, Andrea  and
+    Vedaldi, Andrea},
+  booktitle={Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year={2015},
+  url={https://arxiv.org/abs/1506.02615}
+}
+
+@inproceedings{raghu2021vision,
+  title={Do Vision Transformers See Like Convolutional Neural Networks?},
+  author={Raghu, Rahul  and
+    Raghu, Maithra  and
+    Alagappan, Anirudh  and
+    Smola, Ludwig  and
+    Kornblith, Simon  and
+    Simon, Eric  and
+    Huber, Thomas  and
+    Soylu, Zhiyuan},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2021},
+  url={https://arxiv.org/abs/2109.11019}
+}
+
+@inproceedings{neyshabur2020transferred,
+  title={What is Being Transferred in Transfer Learning?},
+  author={Neyshabur, Behnam  and
+    Tomioka, Ryota  and
+    Srebro, Nathan},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2020},
+  url={https://arxiv.org/abs/1910.13500}
+}
+
+% ============================================================================
+% Category 5: Multimodal alignment & generation
+% ============================================================================
+
+@misc{li2023blip2,
+  title={BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models},
+  author={Li, Junnan  and
+    Li, Dongxu  and
+    Savarese, Silvio  and
+    Hoi, Steven},
+  year={2023},
+  eprint={2301.12597},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  note={Accepted at ICML 2023},
+  url={https://arxiv.org/abs/2301.12597}
+}
+
+@misc{alayrac2022flamingo,
+  title={Flamingo: a Visual Language Model for Few-Shot Learning},
+  author={Alayrac, Jean-Baptiste  and
+    Donahue, Jeff  and
+    Luc, Pauline  and
+    Miech, Antoine  and
+    Barr, Iain  and
+    Hasson, Yana  and
+    Lenc, Karel  and
+    Mensch, Arthur  and
+    Millican, Katie  and
+    Reynolds, Malcolm  and
+    Ring, Roman  and
+    Rutherford, Eliza  and
+    Cabi, Serkan  and
+    Han, Tengda  and
+    Gong, Zhitao  and
+    Samangooei, Sina  and
+    Monteiro, Marianne  and
+    Menick, Jacob  and
+    Borgeaud, Sebastian  and
+    Brock, Andrew  and
+    Nematzadeh, Aida  and
+    Sharifzadeh, Sahand  and
+    Binkowski, Mikolaj  and
+    Barreira, Ricardo  and
+    Vinyals, Oriol  and
+    Zisserman, Andrew  and
+    Simonyan, Karen},
+  year={2022},
+  eprint={2204.14198},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  note={In Proceedings of Neural Information Processing Systems (NeurIPS) 2022},
+  url={https://arxiv.org/abs/2204.14198}
+}
+
+@misc{dai2023instructblip,
+  title={{InstructBLIP}: Towards General-purpose Vision-Language Models with Instruction Tuning},
+  author={Dai, Wenhu  and
+    Li, Junnan  and
+    Li, Dongxu  and
+    Li, Hao  and
+    Huang, Sheng  and
+    Hoi, Steven},
+  year={2023},
+  eprint={2305.06500},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  note={Accepted at NeurIPS 2023},
+  url={https://arxiv.org/abs/2305.06500}
+}
+
+@misc{yu2023cogvlm,
+  title={{CogVLM}: Visual Expert for Pretrained Language Models},
+  author={Wang, Weihan and Lv, Qingsong and Yu, Wenmeng and Hong, Wenyi and Qi, Ji and Wang, Yan and Ji, Junhui and Yang, Zhuoyi and Zhao, Lei and Song, Xixuan and Xu, Jiazheng and Xu, Bin and Li, Juanzi and Dong, Yuxiao and Ding, Ming and Tang, Jie},
+  year={2023},
+  eprint={2311.03079},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  note={Accepted at NeurIPS 2024},
+  url={https://arxiv.org/abs/2311.03079}
+}
+
+@misc{hu2023mpm,
+  title={Large Multilingual Models Pivot Zero-Shot Multimodal Learning across Languages},
+  author={Hu, Jinyi and Yao, Yuan and Wang, Chongyi and Wang, Shan and Pan, Yinxu and Chen, Qianyu and Yu, Tianyu and Wu, Hanghao and Zhao, Yue and Zhang, Haoye and Han, Xu and Lin, Yankai and Xue, Jiao and Li, Dahai and Liu, Zhiyuan and Sun, Maosong},
+  year={2023},
+  eprint={2308.12038},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  note={arXiv preprint},
+  url={https://arxiv.org/abs/2308.12038}
+}
+
+% ============================================================================
+% Category 6: Information theory in deep learning
+% ============================================================================
+
+@misc{achille2018emergence,
+  title={Emergence of Invariance and Disentanglement in Deep Representations},
+  author={Achille, Alessandro  and
+    Soatto, Stefano},
+  year={2018},
+  eprint={1706.01350},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Journal of Machine Learning Research (JMLR), 2018},
+  url={https://arxiv.org/abs/1706.01350}
+}
+
+@misc{goldfeld2019estimating,
+  title={Estimating Information Flow in Deep Neural Networks},
+  author={Goldfeld, Ziv  and
+    Polyanskiy, Aryeh},
+  year={2019},
+  eprint={1905.13756},
+  archivePrefix={arXiv},
+  primaryClass={cs.IT},
+  note={Accepted at ICML 2019},
+  url={https://arxiv.org/abs/1905.13756}
+}
+
+@article{shwartz2024compress,
+  title={To Compress or Not to Compress---Self-Supervised Learning and Information Theory: A Review},
+  author={Shwartz-Ziv, Ravid  and
+    LeCun, Yann},
+  journal={Entropy},
+  volume={26},
+  number={3},
+  pages={252},
+  year={2024},
+  doi={10.3390/e26030252},
+  url={https://www.mdpi.com/1099-4300/26/3/252}
+}
+
+% ============================================================================
+% Category 7: Distillation & knowledge transfer
+% ============================================================================
+
+@misc{hinton2015distilling,
+  title={Distilling Knowledge in a Neural Network},
+  author={Hinton, Geoffrey  and
+    Vinyals, Oriol  and
+    Dean, Jeff},
+  year={2015},
+  eprint={1503.02531},
+  archivePrefix={arXiv},
+  primaryClass={stat.ML},
+  note={NIPS 2014 Deep Learning Workshop},
+  url={https://arxiv.org/abs/1503.02531}
+}
+
+@misc{romero2015fitnets,
+  title={FitNets: Hints for Thin Deep Nets},
+  author={Romero, Adriana  and
+    Ballas, Nicolas  and
+    Kabra, Chiranjib  and
+    Cho, Kyunghyun  and
+    Bengio, Yoshua},
+  year={2015},
+  eprint={1412.6550},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Accepted at ICLR 2015},
+  url={https://arxiv.org/abs/1412.6550}
+}
+
+@misc{park2019relational,
+  title={Relational Knowledge Distillation},
+  author={Park, Wonpyo  and
+    Kim, Dongju  and
+    Lu, Yan  and
+    Cho, Minsu},
+  year={2019},
+  eprint={1904.05068},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  note={Accepted to CVPR 2019},
+  url={https://arxiv.org/abs/1904.05068}
+}
+
+% ============================================================================
+% Category 8: Scaling & emergent abilities
+% ============================================================================
+
+@misc{wei2022emergent,
+  title={Emergent Abilities of Large Language Models},
+  author={Wei, Jason  and
+    Tay, Yi  and
+    Bommasani, Rishi  and
+    Raffel, Colin  and
+    Zoph, Barret  and
+    Borgeaud, Sebastian  and
+    Yogatama, Dani  and
+    Bosma, Maarten  and
+    Zhou, Denny  and
+    Metzler, Donald  and
+    Chi, Ed H.  and
+    Hashimoto, Tatsunori  and
+    Vinyals, Oriol  and
+    Liang, Percy  and
+    Dean, Jeff  and
+    Fedus, William},
+  year={2022},
+  eprint={2206.07682},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  note={Transactions on Machine Learning Research (TMLR), 2022},
+  url={https://arxiv.org/abs/2206.07682}
+}
+
+@misc{schaeffer2023mirage,
+  title={Are Emergent Abilities of Large Language Models a Mirage?},
+  author={Schaeffer, Rylan and Miranda, Brando and Koyejo, Sanmi},
+  year={2023},
+  eprint={2304.15004},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  note={Accepted at NeurIPS 2023},
+  url={https://arxiv.org/abs/2304.15004}
+}
+
+% ============================================================================
+% PHASE 1 EXPANSION - BATCH 4: Foundational references, OT, flow matching,
+% architecture papers, language models (22 entries)
+% ============================================================================
+
+% --- Textbooks ---
+
+@book{cover2006elements,
+  title={Elements of Information Theory},
+  author={Cover, Thomas M. and Thomas, Joy A.},
+  edition={2nd},
+  year={2006},
+  publisher={Wiley-Interscience}
+}
+
+@book{villani2009optimal,
+  title={Optimal Transport: Old and New},
+  author={Villani, C{\'e}dric},
+  year={2009},
+  publisher={Springer},
+  series={Grundlehren der mathematischen Wissenschaften},
+  volume={338}
+}
+
+% --- Diffusion / Generative Foundations ---
+
+@misc{song2019ncsn,
+  title={Generative Modeling by Estimating Gradients of the Data Distribution},
+  author={Song, Yang and Ermon, Stefano},
+  year={2019},
+  eprint={1907.05600},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Accepted at NeurIPS 2019}
+}
+
+@misc{dhariwal2021diffusion,
+  title={Diffusion Models Beat {GANs} on Image Synthesis},
+  author={Dhariwal, Prafulla and Nichol, Alexander},
+  year={2021},
+  eprint={2105.05233},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Accepted at NeurIPS 2021}
+}
+
+@misc{goodfellow2014generative,
+  title={Generative Adversarial Networks},
+  author={Goodfellow, Ian J. and Pouget-Abadie, Jean and Mirza, Mehdi and Xu, Bing and Warde-Farley, David and Ozair, Sherjil and Courville, Aaron and Bengio, Yoshua},
+  year={2014},
+  eprint={1406.2661},
+  archivePrefix={arXiv},
+  primaryClass={stat.ML},
+  note={Accepted at NeurIPS 2014}
+}
+
+@misc{liu2023rectified,
+  title={Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow},
+  author={Liu, Xingchao and Gong, Chengyue and Liu, Qiang},
+  year={2023},
+  eprint={2209.03003},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Accepted at ICLR 2023}
+}
+
+% --- Optimal Transport ---
+
+@misc{arjovsky2017wasserstein,
+  title={Wasserstein {GAN}},
+  author={Arjovsky, Martin and Chintala, Soumith and Bottou, L{\'e}on},
+  year={2017},
+  eprint={1701.07875},
+  archivePrefix={arXiv},
+  primaryClass={stat.ML},
+  note={Accepted at ICML 2017}
+}
+
+@misc{tolstikhin2018wasserstein,
+  title={Wasserstein Auto-Encoders},
+  author={Tolstikhin, Ilya O. and Bousquet, Olivier and Gelly, Sylvain and Sch{\"o}lkopf, Bernhard},
+  year={2018},
+  eprint={1711.01558},
+  archivePrefix={arXiv},
+  primaryClass={stat.ML},
+  note={Accepted at ICLR 2018}
+}
+
+@article{flamary2021pot,
+  title={{POT}: {P}ython Optimal Transport},
+  author={Flamary, R{\'e}mi and Courty, Nicolas and Gramfort, Alexandre and Alaya, Mokhtar Z. and Boisbunon, Aur{\'e}lie and Chambon, Stanislas and Chapel, Laetitia and Corenflos, Adrien and Fatras, Kilian and Fournier, Nathael and Gautheron, L{\'e}o and Gayraud, Nathalie T. H. and Janati, Hicham and Rakotomamonjy, Alain and Redko, Ievgen and Rolet, Antoine and Schuber, Antonia and Seguy, Vivien and Sutherland, Danica J. and Tavenard, Romain and Tong, Alexander and Vayer, Titouan},
+  journal={Journal of Machine Learning Research},
+  volume={22},
+  number={78},
+  pages={1--8},
+  year={2021}
+}
+
+% --- Architecture Foundations ---
+
+@misc{he2016deep,
+  title={Deep Residual Learning for Image Recognition},
+  author={He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  year={2016},
+  eprint={1512.03385},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  note={CVPR 2016 Best Paper}
+}
+
+@misc{dosovitskiy2021vit,
+  title={An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale},
+  author={Dosovitskiy, Alexey and Beyer, Lucas and Kolesnikov, Alexander and Weissenborn, Dirk and Zhai, Xiaohua and Unterthiner, Thomas and Dehghani, Mostafa and Minderer, Matthias and Heigold, Georg and Gelly, Sylvain and Uszkoreit, Jakob and Houlsby, Neil},
+  year={2021},
+  eprint={2010.11929},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  note={Accepted at ICLR 2021}
+}
+
+@misc{vaswani2017attention,
+  title={Attention Is All You Need},
+  author={Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
+  year={2017},
+  eprint={1706.03762},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  note={Accepted at NeurIPS 2017}
+}
+
+@misc{devlin2019bert,
+  title={{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  author={Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  year={2019},
+  eprint={1810.04805},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  note={Accepted at NAACL 2019}
+}
+
+% --- Language Models ---
+
+@misc{brown2020language,
+  title={Language Models are Few-Shot Learners},
+  author={Brown, Tom B. and Mann, Benjamin and Ryder, Nick and Subbiah, Melanie and Kaplan, Jared and Dhariwal, Prafulla and Neelakantan, Arvind and Shyam, Pranav and Sastry, Girish and Askell, Amanda and Agarwal, Sandhini and Herbert-Voss, Ariel and Krueger, Gretchen and Henighan, Tom and Child, Rewon and Ramesh, Aditya and Ziegler, Daniel M. and Wu, Jeffrey and Winter, Clemens and Hesse, Christopher and Chen, Mark and Siber, Eric and Litwin, Mateusz and Gray, Scott and Chess, Benjamin and Clark, Jack and Berner, Christopher and McCandlish, Sam and Radford, Alec and Sutskever, Ilya and Amodei, Dario},
+  year={2020},
+  eprint={2005.14165},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  note={Accepted at NeurIPS 2020}
+}
+
+@misc{touvron2023llama,
+  title={{LLaMA}: Open and Efficient Foundation Language Models},
+  author={Touvron, Hugo and Lavril, Thibaut and Izacard, Gautier and Martinet, Xavier and Lachaux, Marie-Anne and Lacroix, Timoth{\'e}e and Rozi{\`e}re, Baptiste and Goyal, Naman and Hambro, Eric and Azhar, Faisal and Rodriguez, Aurelien and Joulin, Armand and Grave, Edouard and Lample, Guillaume},
+  year={2023},
+  eprint={2302.13971},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL}
+}
+
+% --- Representation Learning ---
+
+@misc{locatello2019challenging,
+  title={Challenging Common Assumptions in the Unsupervised Learning of Disentangled Representations},
+  author={Locatello, Francesco and Bauer, Stefan and Lucic, Mario and R{\"a}tsch, Gunnar and Gelly, Sylvain and Sch{\"o}lkopf, Bernhard and Bachem, Olivier},
+  year={2019},
+  eprint={1811.12359},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Accepted at ICML 2019, Best Paper}
+}
+
+@misc{yosinski2014transferable,
+  title={How Transferable Are Features in Deep Neural Networks?},
+  author={Yosinski, Jason and Clune, Jeff and Bengio, Yoshua and Lipson, Hod},
+  year={2014},
+  eprint={1411.1792},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Accepted at NeurIPS 2014}
+}
+
+@misc{sun2024evaclip,
+  title={{EVA-CLIP}: Improved Training Techniques for {CLIP} at Scale},
+  author={Sun, Quan and Fang, Yuxin and Wu, Ledell and Wang, Xinlong and Cao, Yue},
+  year={2024},
+  eprint={2303.15389},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV}
+}
+
+% --- Flow Matching ---
+
+@misc{albergo2023stochastic,
+  title={Building Normalizing Flows with Stochastic Interpolants},
+  author={Albergo, Michael S. and Vanden-Eijnden, Eric},
+  year={2023},
+  eprint={2209.15571},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Accepted at ICLR 2023}
+}
+
+@misc{tong2024flow,
+  title={Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport},
+  author={Tong, Alexander and Malkin, Nikolay and Huguet, Guillaume and Zhang, Yanlei and Rector-Brooks, Jarrid and Fatras, Kilian and Wolf, Guy and Bengio, Yoshua},
+  year={2024},
+  eprint={2302.00482},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  note={Transactions on Machine Learning Research (TMLR), 2024}
+}
+
+% ============================================================================
+% Phase 3: LLM Cross-Domain Validation additions
+% ============================================================================
+
+@inproceedings{biderman2023pythia,
+  title={Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling},
+  author={Biderman, Stella and Schoelkopf, Hailey and Anthony, Quentin Gregory and Bradley, Herbie and O'Brien, Kyle and Hallahan, Eric and Khan, Mohammad Aflah and Purohit, Shivanshu and Prashanth, USVSN Sai and Raff, Edward and Skowron, Aviya and Sutawika, Lintang and van der Wal, Oskar},
+  booktitle={Proceedings of the 40th International Conference on Machine Learning (ICML)},
+  year={2023},
+  eprint={2304.01373},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2304.01373}
+}
+
+@misc{zhang2022opt,
+  title={{OPT}: Open Pre-trained Transformer Language Models},
+  author={Zhang, Susan and Roller, Stephen and Goyal, Naman and Artetxe, Mikel and Chen, Moya and Chen, Shuohui and Dewan, Christopher and Diab, Mona and Li, Xian and Lin, Xi Victoria and Mihaylov, Todor and Ott, Myle and Shleifer, Sam and Shuster, Kurt and Simig, Daniel and Koura, Punit Singh and Sridhar, Anjali and Wang, Tianlu and Zettlemoyer, Luke},
+  year={2022},
+  eprint={2205.01068},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2205.01068}
+}
+
+@article{li2023textbooks,
+  title={Textbooks Are All You Need {II}: phi-1.5 Technical Report},
+  author={Li, Yuanzhi and Bubeck, S{\'{e}}bastien and Eldan, Ronen and Del Giorno, Allie and Gunasekar, Suriya and Lee, Yin Tat},
+  journal={arXiv preprint arXiv:2309.05463},
+  year={2023}
+}
+
+@techreport{radford2019language,
+  title={Language Models are Unsupervised Multitask Learners},
+  author={Radford, Alec and Wu, Jeffrey and Child, Rewon and Luan, David and Amodei, Dario and Sutskever, Ilya},
+  institution={OpenAI},
+  year={2019},
+  url={https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf}
+}
+
+@inproceedings{merity2017pointer,
+  title={Pointer Sentinel Mixture Models},
+  author={Merity, Stephen and Xiong, Caiming and Bradbury, James and Socher, Richard},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2017}
+}
+
+% Removed duplicate: shwartz2017opening — use shwartzziv2017opening instead
+
+@inproceedings{nguyen2021wide,
+  title={Do Wide and Deep Networks Learn the Same Things? Uncovering How Neural Network Representations Vary with Width and Depth},
+  author={Nguyen, Thao and Raghu, Maithra and Kornblith, Simon},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2021}
+}
+
+@article{jiang2023mistral,
+  title={Mistral 7B},
+  author={Jiang, Albert Q. and Sablayrolles, Alexandre and Mensch, Arthur and Bamford, Chris and Chaplot, Devendra Singh and de las Casas, Diego and Bressand, Florian and Lengyel, Gianna and Lample, Guillaume and Saulnier, Lucile and others},
+  journal={arXiv preprint arXiv:2310.06825},
+  year={2023}
+}
+
+@article{almazrouei2023falcon,
+  title={The {Falcon} Series of Open Language Models},
+  author={Almazrouei, Ebtesam and Alobeidli, Hamza and Alshamsi, Abdulaziz and Cappelli, Alessandro and Cojocaru, Ruxandra and Debbah, M{\'e}rouane and Goffinet, {\'E}tienne and Hesslow, Daniel and Launay, Julien and Malartic, Quentin and others},
+  journal={arXiv preprint arXiv:2311.16867},
+  year={2023}
+}
+
+@article{cui2026transport,
+  title={Transport and Merge: Cross-Architecture Merging for Large Language Models},
+  author={Cui, Yuxin and Yang, Jie and Shen, Li and Chen, Tianyu and Zheng, Ziqian and Wang, Yong and Zhang, Lefei and Chua, Tat-Seng},
+  journal={arXiv preprint arXiv:2602.05495},
+  year={2026}
+}
+
+@article{li2026merging,
+  title={Understanding Model Merging: A Unified Generalization Framework for Heterogeneous Experts},
+  author={Li, Yifei and Tang, Yujie and Zhang, Jianlong and Wang, Qi and Yin, Zhi and Shen, Li},
+  journal={arXiv preprint arXiv:2601.21690},
+  year={2026}
+}
+
+@inproceedings{buzzega2026chain,
+  title={Rethinking Layer-wise Model Merging through Chain of Merges},
+  author={Buzzega, Pietro and Salami, Mattia and Porrello, Angelo and Calderara, Simone},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2026}
+}
+
+@article{gu2026lucid,
+  title={{LUCID-SAE}: Learning Unified Vision-Language Sparse Codes for Interpretable Concept Discovery},
+  author={Gu, Difei and Gao, Yunhe and Chatzoudis, Gerasimos and Dong, Zihan and Zhang, Guoning and Guo, Bangwei and Zhou, Yang and Zhou, Mu and Metaxas, Dimitris},
+  journal={arXiv preprint arXiv:2602.07311},
+  year={2026}
+}
+
+@inproceedings{convnextv22023,
+  title={{ConvNeXt V2}: Co-designing and Scaling {ConvNets} with Masked Autoencoders},
+  author={Woo, Sanghyun and Debnath, Shoubhik and Hu, Ronghang and Chen, Xinlei and Liu, Zhuang and Kweon, In So and Xie, Saining},
+  booktitle={CVPR},
+  year={2023}
+}
+
+@article{fang2024eva02,
+  title={{EVA-02}: A Visual Representation for {Neon} Genesis},
+  author={Fang, Yuxin and Sun, Quan and Wang, Xinggang and Huang, Tiejun and Wang, Xinlong and Cao, Yue},
+  journal={Image and Vision Computing},
+  year={2024}
+}
+
+@inproceedings{touvron2022deit3,
+  title={{DeiT III}: Revenge of the {ViT}},
+  author={Touvron, Hugo and Cord, Matthieu and J{\'e}gou, Herv{\'e}},
+  booktitle={ECCV},
+  year={2022}
+}
+
+@inproceedings{darcet2024registers,
+  title={Vision Transformers Need Registers},
+  author={Darcet, Timoth{\'e}e and Oquab, Maxime and Mairal, Julien and Bojanowski, Piotr},
+  booktitle={ICLR},
+  year={2024}
+}

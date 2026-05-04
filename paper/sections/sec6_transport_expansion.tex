@@ -1,0 +1,167 @@
+\subsection{Model Merging: From Weight Space to Latent Space}
+
+Model merging has emerged as a critical technique for multi-task learning and
+model composition without the need for expensive joint training. The
+fundamental challenge in merging independently trained models is the
+non-convexity of the loss landscape and the presence of permutation
+symmetries. As demonstrated by Frankle et al.~\citep{frankle2020linear}, two
+models trained from the same initialization often lie in the same basin of the
+loss landscape, exhibiting linear mode connectivity. However, models trained
+from different initializations are typically separated by a high-loss barrier.
+Ainsworth et al.~\citep{ainsworth2023rebasin} show that this barrier is
+largely an artifact of permutation symmetry; by finding an optimal permutation
+of the neurons in one model to match the other (the ``Git Re-Basin''
+algorithm), the models can be brought into a common basin where simple weight
+averaging preserves performance. This alignment process is a weight-space
+realization of Level 1 equivalence (\S\ref{sec:taxonomy}), where the internal
+``units'' of the models are put into correspondence.
+
+Task Arithmetic~\citep{ilharco2023editing} extends this by treating the
+fine-tuning process as a vector operation in weight space. A ``task vector''
+$\tau_i = \theta_i - \theta_{\text{pre}}$ represents the knowledge acquired
+during fine-tuning on task $i$. These vectors can be linearly combined:
+$\theta_{\text{merged}} = \theta_{\text{pre}} + \sum \lambda_i \tau_i$. This
+allows for the addition of new capabilities or even the removal of unwanted
+ones (e.g., via negation). Theseus~\citep{theseus2026} further generalizes
+this by transporting task vectors across different architectures via
+orthogonal Procrustes alignment. However, as the number of tasks grows, the
+vectors begin to interfere, particularly in parameters where different tasks
+demand conflicting updates. TIES-Merging~\citep{yadav2023ties} addresses this
+``interference'' problem through a structured protocol: first, it trims the
+task vectors by keeping only the top-$k$ percent of values by magnitude;
+second, it resolves sign conflicts by electing a consensus sign for each
+parameter; and third, it averages only those values that match the consensus
+sign. DARE~\citep{yu2024dare} provides a simpler yet effective alternative by
+randomly dropping a large fraction (e.g., 90\%) of the task vector entries and
+rescaling the remainder by $1/(1-p)$, which effectively sparsifies the
+updates and reduces the probability of collision while preserving the
+expected update.
+
+For models fine-tuned on the same task with different hyperparameters, Model
+Soups~\citep{wortsman2022soups} show that averaging the weights often leads to
+better out-of-distribution generalization than selecting the single best
+model. Fisher-Weighted Averaging~\citep{matena2022fisher} refines this by
+weighting the average by the diagonal of the Fisher information matrix, which
+acts as a proxy for the ``importance'' of each parameter to the task. This
+curvature-aware merging ensures that critical parameters are not washed out by
+noise from other models. In cases where models are too divergent for direct
+weight merging, MoErging~\citep{yadav2025moerging} proposes a transition to
+Mixture-of-Experts, where the models are kept as separate experts and a
+routing layer is learned to dispatch inputs. ZipIt~\citep{stoica2024zipit}
+offers a middle ground by merging layers based on feature similarity,
+allowing for the fusion of models with different widths or even different
+architectures. This ``zipping'' process can be seen as a form of structural
+alignment that precedes weight averaging.
+
+\paragraph{BCCT Connection.} Weight-space merging operates at Level 0--1
+equivalence, where the goal is to align the parameters themselves. However,
+the feasibility of these methods is deeply tied to the representation
+convergence of the models. When a model pair $(A, B)$ is in the
+\emph{Convergent} regime (high \translin, low \botmis), the weight-space
+basins are well-aligned, and simple averaging or task arithmetic is highly
+effective. As the models move into the \emph{Local-Only} regime, the
+weight-space symmetry becomes more complex, and methods like Re-Basin or
+ZipIt are required to find the alignment. The \tai{} metric is particularly
+useful here: a high \tai{} suggests that one model's weight basin is
+``larger'' or more inclusive than the other's, implying that merging should
+be biased towards the more capable model. Asymmetry is inherent in these
+transports and is predictable from the BCCT
+decomposition~\citep{almudevar2026bridging}. For \emph{Divergent} pairs, the
+lack of \sglobal{} indicates that the models have learned fundamentally
+different representations, and weight-space merging is likely to fail
+regardless of the permutation used. Furthermore, the \repbitrate{} of the
+models sets a fundamental limit on merging: models with significantly
+different information densities (high \botmis) cannot be merged in weight
+space without significant information loss. This aligns with the Unified
+Latents (UL) framework, which emphasizes the role of bitrate in representation
+quality.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lccccX}
+\toprule
+Method & Space & Assumptions & When it works & BCCT Regime \\
+\midrule
+Soups~\citep{wortsman2022soups} & Weight & Same init & Fine-tunes & Convergent \\
+Re-Basin~\citep{ainsworth2023rebasin} & Weight & Permutation & Same arch & Convergent \\
+Task Arith.~\citep{ilharco2023editing} & Weight & Linearity & Task vectors & Convergent \\
+TIES/DARE~\citep{yadav2023ties, yu2024dare} & Weight & Sparsity & Multi-task & Convergent \\
+Fisher~\citep{matena2022fisher} & Weight & Curvature & Same arch & Convergent \\
+Stitching~\citep{bansal2021stitching} & Latent & Affine map & Cross-arch & Convergent \\
+FuLA~\citep{fula2025} & Latent & Nonlinear & Cross-obj & Local-Only \\
+ZipIt~\citep{stoica2024zipit} & Hybrid & Similarity & Non-isomorphic & Local-Only \\
+\bottomrule
+\end{tabularx}
+\caption{Comparison of model merging and transport methods across weight and
+latent spaces. The BCCT regime indicates the alignment conditions under which
+each method is most effective.}
+\label{tab:merging_comparison}
+\end{table}
+
+\subsection{Optimal Transport Perspectives}
+
+Optimal Transport (OT) offers a principled framework for cross-model transport
+by viewing latent spaces as probability measures. This distributional
+perspective allows for the alignment of models without requiring explicit
+sample-to-sample correspondences, making it ideal for unsupervised or
+cross-domain scenarios. The Wasserstein distance, or Earth Mover's Distance,
+provides a metric for the ``effort'' required to transform one latent
+distribution into another. Computing this distance involves solving a linear
+programming problem, which is computationally expensive for high-dimensional
+latent spaces. The introduction of entropic regularization by
+Cuturi~\citep{cuturi2013sinkhorn} revolutionized the field, allowing the
+problem to be solved via the Sinkhorn-Knopp algorithm. This algorithm is not
+only fast and scalable but also fully differentiable, enabling the use of OT
+as a loss function for training alignment maps. The entropy term controls the
+``fuzziness'' of the transport plan, with higher entropy leading to more
+diffuse mappings.
+
+When models reside in different metric spaces (e.g., different dimensions or
+different modalities), the Gromov-Wasserstein (GW)
+distance~\citep{peyre2019computational, alvarez2018gromov} provides a solution
+by matching the intra-domain relational structures. Instead of minimizing the
+distance between points $z_A$ and $z_B$, GW minimizes the difference between
+the distance $d_A(z_{A,i}, z_{A,j})$ and $d_B(z_{B,i}, z_{B,j})$. This is a
+quadratic assignment problem that effectively aligns the ``geometry'' of the
+latent spaces. This approach is closely related to the relational view of
+Relative Representations~\citep{moschella2023relative}, but it provides a
+formal transport plan that can be used to map individual samples across
+domains. Courty et al.~\citep{courty2017ot} have successfully applied these
+techniques to domain adaptation, showing that OT can preserve the semantic
+structure of the data even under significant distribution shifts. This
+geometric preservation is a key tenet of the Platonic Representation
+Hypothesis.
+
+Recent work has extended OT to more complex alignment scenarios.
+SOTAlign~\citep{sotalign2026} uses a semi-supervised approach where a small
+number of ``anchor'' samples are used to constrain the OT plan, significantly
+improving alignment quality in the presence of high \tai. Multi-Way
+Alignment~\citep{achara2026multiway} addresses the problem of aligning $M$
+models simultaneously by finding a barycentric distribution that minimizes the
+sum of Wasserstein distances to all $M$ models. This barycenter serves as a
+``unified latent'' space that captures the shared information across the
+ensemble. Furthermore, Moreau et al.~\citep{moreau2026probing} use the
+``string method'' to find the minimum energy path between models on the
+transport manifold, revealing that the transition between different alignment
+regimes is often sharp and characterized by topological changes in the latent
+density. These paths provide a continuous view of model interpolation that
+goes beyond simple linear averaging.
+
+\paragraph{BCCT Connection.} OT provides the theoretical foundation for Level 4
+equivalence (Distributional Equivalence) in our taxonomy. It is the most
+expressive family in the Transport Map Hierarchy
+(Figure~\ref{fig:transport_hierarchy}), capable of handling the complex,
+non-linear distortions that occur in the \emph{Local-Only} and \emph{Divergent}
+regimes. When linear transport (\translin) fails, OT-based methods like
+Sinkhorn or GW are the primary recourse. The \alignloc{} metric is a key
+indicator for OT: a high \alignloc{} implies that the local manifold structure
+is preserved, which is a necessary condition for the existence of a smooth
+transport plan. Invariance-Aware FuLA~\citep{ifula2026} incorporates these
+geometric constraints into nonlinear transport maps to improve robustness. The
+\botmis{} metric also plays a role: high bitrate mismatch necessitates the use
+of unbalanced optimal transport, which allows for mass to be created or
+destroyed to account for the difference in \repbitrate{} between the models.
+This is particularly relevant when transporting from a high-capacity teacher
+to a low-capacity student, where the \tai{} is inherently large and
+information must be discarded.
