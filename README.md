@@ -250,14 +250,12 @@ a release gate. The numbers reported in the paper are produced by code that pass
 If you use BCCT-Hub in your research, please cite:
 
 ```bibtex
-@article{bcct2026,
-  title={Bitrate-Constrained Convergence \& Transport: A Unified Framework
-         for Representation Convergence, Latent Space Design,
-         and Cross-Model Transport},
-  author={Anonymous},
-  journal={Transactions on Machine Learning Research},
-  year={2026},
-  note={Under review}
+@misc{bcct_hub_2026,
+  title  = {{BCCT-Hub}: A Benchmark and Toolkit for Measuring Representation
+            Convergence Across Model Families},
+  author = {Anonymous Authors},
+  year   = {2026},
+  note   = {NeurIPS 2026 Evaluations \& Datasets Track (under review)}
 }
 ```
 
